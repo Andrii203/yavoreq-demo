@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram-бот замовлень для KOHAMA SUSHI — YAVOREQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d7262e;--bg:#f4f6fb;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--tg:#229ed9;--green:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}.sep{opacity:.3}.pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+main{display:grid;grid-template-columns:400px 1fr;gap:28px;padding:22px 24px 40px;max-width:1240px;margin:0 auto}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.phone{background:#111;border-radius:42px;padding:12px;box-shadow:0 24px 60px rgba(13,15,23,.22)}
+.scr{background:#0f0f11;border-radius:32px;height:760px;overflow:hidden;display:flex;flex-direction:column;color:#fff;position:relative}
+.tgbar{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#17181c;border-bottom:1px solid #26272d}
+.tgbar i{width:34px;height:34px;border-radius:50%;background:#000;border:1px solid #333;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px;letter-spacing:.02em}
+.tgbar b{display:block;font-size:14px}.tgbar small{color:#8b8f9c;font-size:11px}
+.view{flex:1;overflow:auto;padding:14px 14px 90px}
+.hero{border-radius:18px;padding:16px;background:linear-gradient(135deg,#1c1c20,#2a1416);border:1px solid #2c2c32;margin-bottom:12px}
+.hero h2{font-size:20px;letter-spacing:.02em}.hero h2 span{color:var(--red)}.hero p{color:#a3a6b2;font-size:12px;margin-top:4px}
+.promo{margin-top:10px;display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:5px 10px}
+.cats{display:flex;gap:6px;overflow:auto;margin:6px 0 12px;scrollbar-width:none}
+.cat{border:1px solid #2c2c32;background:#17181c;color:#c9ccd6;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}.cat.on{background:#fff;color:#000}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{background:#17181c;border:1px solid #26272d;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.im{aspect-ratio:1;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 60%,#3a2a24,#141416 70%)}
+.it .bd{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.it b{font-size:13px;line-height:1.25}.it small{color:#8b8f9c;font-size:11px}
+.it .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.it .pr{font-weight:800}
+.add{border:0;background:var(--red);color:#fff;border-radius:10px;width:30px;height:30px;font-weight:900;font-size:18px;cursor:pointer}
+.qty{display:flex;align-items:center;gap:6px}.qty button{border:0;background:#2a2b31;color:#fff;border-radius:9px;width:26px;height:26px;font-weight:800;cursor:pointer}.qty span{min-width:14px;text-align:center;font-weight:800}
+.cartbar{position:absolute;left:12px;right:12px;bottom:12px;background:var(--red);border:0;color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;cursor:pointer;box-shadow:0 10px 30px rgba(215,38,46,.35)}
+.sec{background:#17181c;border:1px solid #26272d;border-radius:16px;padding:14px;margin-bottom:10px}
+.sec h4{font-size:13px;margin-bottom:8px;color:#c9ccd6}
+.ln{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #26272d;font-size:13px}.ln:last-child{border:0}
+.sc input,.sc select,.sc textarea{width:100%;background:#0f0f11;border:1px solid #2c2c32;border-radius:11px;padding:10px 11px;color:#fff;margin-top:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.opt{border:1px solid #2c2c32;background:#0f0f11;border-radius:11px;padding:10px;text-align:center;font-weight:700;font-size:12px;cursor:pointer}.opt.on{border-color:var(--red);background:#2a1416}
+.back{border:0;background:none;color:#8b8f9c;font-weight:700;margin-bottom:10px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-top:4px}
+.steps{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.stp{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;position:relative;opacity:.4;transition:.3s}
+.stp.on{opacity:1}.stp:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#2c2c32}.stp:last-child:before{display:none}
+.stp i{width:24px;height:24px;border-radius:50%;background:#2c2c32;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}.stp.on i{background:var(--red)}
+.stp b{display:block;font-size:13px}.stp small{color:#8b8f9c;font-size:11px}
+.ok{text-align:center;padding:16px 4px}.ok div{font-size:46px}.ok h3{margin-top:6px}.ok p{color:#a3a6b2;font-size:13px;margin-top:4px}
+.right{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font-size:16px;margin-bottom:6px}.card .d{color:var(--mute);font-size:13px;margin-bottom:12px;line-height:1.5}
+.adm{background:#e7eef6;border-radius:16px;padding:14px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#fff;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:13px;line-height:1.5;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.06);max-width:92%}
+.msg .bt{display:flex;gap:6px;margin-top:8px}.msg .bt button{border:0;background:#eef6fc;color:var(--tg);border-radius:9px;padding:7px 10px;font-weight:700;font-size:12px;cursor:pointer}
+.empty{color:var(--mute);font-size:13px;margin:auto;text-align:center}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{border:1px solid var(--line);border-radius:12px;padding:12px}.f b{display:block;font-size:14px;margin-bottom:3px}.f span{color:var(--mute);font-size:13px;line-height:1.45}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kp div{border:1px solid var(--line);border-radius:12px;padding:12px}.kp s{text-decoration:none;color:var(--mute);font-size:12px;font-weight:600}.kp b{display:block;font-size:20px;font-weight:800;margin-top:3px}
+.note{font-size:12px;color:var(--mute);margin-top:4px}
+.hide{display:none!important}
+@media(max-width:980px){main{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Telegram-бот замовлень</span><span class="badge">Приклад для KOHAMA SUSHI · меню умовне</span></div>
+<main>
+<div>
+<div class="lbl">Що бачить клієнт у Telegram</div>
+<div class="phone"><div class="scr">
+<div class="tgbar"><i>KO</i><div><b>KOHAMA SUSHI</b><small>бот · Mini App замовлень</small></div></div>
+<div class="view" id="v"></div>
+<button class="cartbar hide" id="cb"></button>
+</div></div>
+</div>
+<div class="right">
+<div class="card">
+<h3>Що отримує ресторан</h3>
+<p class="d">Кожне замовлення одразу приходить у робочий Telegram-чат або на планшет кухні. Статус змінюється однією кнопкою, і клієнт бачить його в боті.</p>
+<div class="adm" id="adm"><div class="empty">Оформіть замовлення в телефоні зліва — воно зʼявиться тут</div></div>
+</div>
+<div class="card">
+<h3>Що вміє бот</h3>
+<div class="feat">
+<div class="f"><b>Без комісій агрегаторів</b><span>Замовлення йдуть напряму вам, без 25–35% комісії сервісів доставки.</span></div>
+<div class="f"><b>Оплата онлайн</b><span>Картка, Apple Pay / Google Pay через ваш еквайринг або готівка курʼєру.</span></div>
+<div class="f"><b>Розсилки</b><span>Акції, новинки, «передзамовлення на 31 грудня» — усім клієнтам бота одним повідомленням.</span></div>
+<div class="f"><b>Бонуси й повторні замовлення</b><span>Кешбек балами, «повторити минуле замовлення» в 1 клік.</span></div>
+<div class="f"><b>Ваше меню під вашим контролем</b><span>Стоп-лист, ціни, фото й акції змінюєте самі в панелі.</span></div>
+<div class="f"><b>Зони й час доставки</b><span>Мінімальна сума, вартість доставки по районах, передзамовлення на час.</span></div>
+</div>
+</div>
+<div class="card">
+<h3>Статистика в панелі</h3>
+<div class="kp" id="kp"></div>
+<p class="note">Цифри — приклад того, як виглядатиме звіт.</p>
+</div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const M={'Роли':[['Філадельфія класична','8 шт · лосось, крем-сир',389,'🍣'],['Каліфорнія з крабом','8 шт · сніжний краб, ікра',329,'🍣'],['Дракон','8 шт · вугор, авокадо, унагі',459,'🐉'],['Чорний самурай','8 шт · тигрова креветка, чорний рис',419,'🍙']],
+'Сети':[['Сет «Для двох»','24 шт · 3 роли',949,'🍱'],['Сет «Велика компанія»','48 шт · 6 ролів',1790,'🎎'],['Сет «Філа мікс»','32 шт · 4 філадельфії',1390,'🍱']],
+'Запечені':[['Запечений з лососем','8 шт · сирна шапка',369,'🔥'],['Запечений з креветкою','8 шт · спайсі соус',349,'🔥']],
+'Гаряче':[['Рамен з куркою','400 мл',249,'🍜'],['Вок з яловичиною','350 г',279,'🥡']],
+'Напої':[['Лимонад юдзу','0,5 л',99,'🍋'],['Зелений чай','0,4 л',69,'🍵']]};
+let cat='Роли',cart={},scr='menu',pay='card',time='asap',order=null,orders=0;
+const price=n=>{for(const c in M)for(const i of M[c])if(i[0]===n)return i[2];return 0};
+const sum=()=>Object.entries(cart).reduce((a,[n,q])=>a+price(n)*q,0);
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const fm=x=>x.toLocaleString('uk-UA')+' ₴';
+function render(){const v=$('#v');
+if(scr==='menu'){v.innerHTML=`<div class="hero"><h2>KOHAMA <span>SUSHI</span></h2><p>Преміум роли · доставка по Дніпру</p><span class="promo">−10% на перше замовлення в боті</span></div>
+<div class="cats">${Object.keys(M).map(c=>`<button class="cat ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}</div>
+<div class="items">${M[cat].map(i=>`<div class="it"><div class="im">${i[3]}</div><div class="bd"><b>${i[0]}</b><small>${i[1]}</small><div class="row"><span class="pr">${i[2]} ₴</span>${cart[i[0]]?`<span class="qty"><button data-m="${i[0]}">−</button><span>${cart[i[0]]}</span><button data-p="${i[0]}">+</button></span>`:`<button class="add" data-p="${i[0]}">+</button>`}</div></div></div>`).join('')}</div>`}
+if(scr==='cart'){const disc=Math.round(sum()*.1),del=sum()>=700?0:60;v.innerHTML=`<button class="back" data-go="menu">← До меню</button>
+<div class="sec"><h4>Ваше замовлення</h4>${Object.entries(cart).map(([n,q])=>`<div class="ln"><span>${n}</span><span class="qty"><button data-m="${n}">−</button><span>${q}</span><button data-p="${n}">+</button></span></div>`).join('')}</div>
+<div class="sec sc"><h4>Доставка</h4><input placeholder="Імʼя" value="Олександр"><input placeholder="Телефон" value="+380 67 000 00 00"><input placeholder="Адреса" value="вул. Яворницького, 50, кв. 12">
+<div class="opts"><div class="opt ${time==='asap'?'on':''}" data-t="asap">Якнайшвидше</div><div class="opt ${time==='later'?'on':''}" data-t="later">На певний час</div></div></div>
+<div class="sec"><h4>Оплата</h4><div class="opts"><div class="opt ${pay==='card'?'on':''}" data-pay="card">💳 Карткою онлайн</div><div class="opt ${pay==='cash'?'on':''}" data-pay="cash">💵 Курʼєру</div></div></div>
+<div class="sec"><div class="ln"><span>Сума</span><span>${fm(sum())}</span></div><div class="ln"><span>Знижка −10% (перше замовлення)</span><span>−${fm(disc)}</span></div><div class="ln"><span>Доставка</span><span>${del?fm(del):'безкоштовно'}</span></div><div class="tot"><span>До сплати</span><span>${fm(sum()-disc+del)}</span></div></div>`}
+if(scr==='done'){v.innerHTML=`<div class="ok"><div>🎉</div><h3>Замовлення №${order.id} прийнято</h3><p>Статус оновлюється тут автоматично</p></div>
+<div class="sec"><div class="steps">${['Прийнято|Ресторан отримав замовлення','Готуємо|Кухар уже працює над вашими ролами','Курʼєр в дорозі|Орієнтовно 35–45 хв','Доставлено|Смачного! 🍣'].map((s,i)=>{const[a,b]=s.split('|');return`<div class="stp ${i<=order.st?'on':''}"><i>${i<order.st?'✓':i+1}</i><div><b>${a}</b><small>${b}</small></div></div>`}).join('')}</div></div>
+<div class="sec"><div class="ln"><span>Сума</span><b>${fm(order.total)}</b></div><div class="ln"><span>Нараховано бонусів</span><b>+${Math.round(order.total*.05)} балів</b></div></div>
+<button class="back" data-go="new">↺ Нове замовлення</button>`}
+const cb=$('#cb');if(scr==='menu'&&cnt()){cb.classList.remove('hide');cb.innerHTML=`<span>Кошик · ${cnt()}</span><span>${fm(sum())} →</span>`;cb.dataset.go='cart'}
+else if(scr==='cart'&&cnt()){cb.classList.remove('hide');cb.innerHTML=`<span>${pay==='card'?'Оплатити':'Оформити'}</span><span>${fm(sum()-Math.round(sum()*.1)+(sum()>=700?0:60))} →</span>`;cb.dataset.go='pay'}
+else cb.classList.add('hide')}
+function admin(){if(!order)return;const items=Object.entries(order.items).map(([n,q])=>`• ${n} × ${q}`).join('\n');const st=['🆕 Нове','👨‍🍳 Готується','🛵 У дорозі','✅ Доставлено'][order.st];
+$('#adm').innerHTML=`<div class="msg"><b>Замовлення №${order.id}</b> · ${st}\n${items}\n\nОлександр · +380 67 000 00 00\nвул. Яворницького, 50, кв. 12\n${order.pay==='card'?'💳 Оплачено онлайн':'💵 Готівка курʼєру'} · <b>${fm(order.total)}</b>\n${order.time==='asap'?'⏱ Якнайшвидше':'⏱ На певний час'}<div class="bt">${order.st<3?`<button data-adv>${['Почати готувати','Передати курʼєру','Позначити доставленим'][order.st]}</button>`:'<button disabled>Готово ✓</button>'}</div></div>`}
+function kp(){$('#kp').innerHTML=[['Замовлень через бота',212+orders],['Середній чек','1 040 ₴'],['Зекономлено на комісіях','~48 000 ₴']].map(k=>`<div><s>${k[0]}</s><b>${k[1]}</b></div>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-p],[data-m],[data-go],[data-pay],[data-t],[data-adv]');if(!t)return;const d=t.dataset;
+if(d.c)cat=d.c;if(d.p)cart[d.p]=(cart[d.p]||0)+1;if(d.m){cart[d.m]--;if(!cart[d.m])delete cart[d.m];if(!cnt()&&scr==='cart')scr='menu'}
+if(d.pay)pay=d.pay;if(d.t)time=d.t;
+if(d.go==='menu'||d.go==='cart')scr=d.go;
+if(d.go==='new'){scr='menu';cart={};}
+if(d.go==='pay'){const total=sum()-Math.round(sum()*.1)+(sum()>=700?0:60);order={id:1040+(++orders),items:{...cart},total,pay,time,st:0};scr='done';admin();kp()}
+if(t.hasAttribute('data-adv')&&order){order.st=Math.min(3,order.st+1);admin()}
+render()});
+render();kp();
+</script>
+</body>
+</html>
