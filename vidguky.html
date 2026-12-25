@@ -47,7 +47,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px
 .fd{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow:auto}
 .fi{padding:11px 12px;border-radius:11px;background:#fef2f2;font-size:13px;line-height:1.45}
 .fi.g{background:#f0fdf4}.fi small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
-.fi .ok{border:0;background:#fff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;margin-top:6px;cursor:pointer}
+.fi .ok{border:0;background:#fff;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}.fi .acts{display:flex;gap:6px;align-items:center;margin-top:7px}.fi .acts small{margin:0;color:var(--green);font-weight:700}.fi .del{color:var(--red)}
 label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
 input[type=text],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
 .cols{display:flex;gap:8px}.cols button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
@@ -110,10 +110,11 @@ function show(n){['s1','s2','s3','s4'].forEach((s,i)=>$('#'+s).classList.toggle(
 function kp(){const tot=Object.values(cnt).reduce((a,b)=>a+b,0);const avg=Object.entries(cnt).reduce((a,[k,v])=>a+k*v,0)/tot;
 $('#kpis').innerHTML=[['Оцінок за місяць',tot],['Середня оцінка',avg.toFixed(2)+' ★'],['Відгуків у Google',google],['Перехоплено негативу',cnt[1]+cnt[2]+cnt[3]]].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b></div>`).join('');
 const mx=Math.max(...Object.values(cnt));$('#dist').innerHTML=[5,4,3,2,1].map(i=>`<div class="dr"><span>${i}★</span><u><i style="width:${cnt[i]/mx*100}%"></i></u><span>${cnt[i]}</span></div>`).join('')}
-function fd(){$('#feed').innerHTML=feed.length?feed.map((f,i)=>`<div class="fi ${f.done?'g':''}"><b>${'★'.repeat(f.s)}</b> ${f.t}<small>${f.w}</small>${f.done?'<small>✓ Опрацьовано</small>':`<button class="ok" data-d="${i}">Позначити опрацьованим</button>`}</div>`).join(''):'<div class="fi g">Скарг немає 🎉</div>'}
+function fd(){$('#feed').innerHTML=feed.length?feed.map((f,i)=>`<div class="fi ${f.done?'g':''}"><b>${'★'.repeat(f.s)}</b> ${f.t}<small>${f.w}</small><div class="acts">${f.done?'<small>✓ Опрацьовано</small>':`<button class="ok" data-d="${i}">✓ Опрацювати</button>`}<button class="ok del" data-x="${i}">🗑 Видалити</button></div></div>`).join(''):'<div class="fi g">Скарг немає 🎉</div>'}
 function apply(){document.querySelector('.av').textContent=C.ico;$('#hName').textContent=C.name;$('#hSub').textContent=C.sub;$('#qText').textContent=C.q;document.documentElement.style.setProperty('--acc',C.col)}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){rate=+s.dataset.s;stars();cnt[rate]++;kp();setTimeout(()=>show(rate>=C.th?2:3),350)}
 const d=e.target.closest('[data-d]');if(d){feed[+d.dataset.d].done=1;fd()}
+const xx=e.target.closest('[data-x]');if(xx){feed.splice(+xx.dataset.x,1);fd()}
 const c=e.target.closest('[data-c]');if(c){C.col=c.dataset.c;apply();cols()}});
 $('#gbtn').onclick=()=>{google++;kp();$('#gbtn').innerHTML='✓ Відкрито сторінку відгуку в Google'};
 $('#send').onclick=()=>{const t=$('#cm').value.trim()||'Без коментаря';feed.unshift({s:rate,t,w:'щойно'});fd();show(4)};
