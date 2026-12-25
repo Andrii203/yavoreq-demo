@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Розумні відгуки для KOHAMA SUSHI — YAVOREQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#f59e0b;--red:#dc2626;--acc:#b45309}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}.sep{opacity:.3}.pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+main{display:grid;grid-template-columns:380px 1fr;gap:20px;padding:20px 24px 40px;max-width:1280px;margin:0 auto}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.phone{background:#111;border-radius:40px;padding:12px;box-shadow:0 20px 50px rgba(13,15,23,.18)}
+.scr{background:#fff;border-radius:30px;min-height:640px;overflow:hidden;display:flex;flex-direction:column}
+.hero{padding:34px 26px 24px;text-align:center;color:#fff;background:var(--acc)}
+.av{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.2);margin:0 auto 14px;display:grid;place-items:center;font-size:30px}
+.hero h2{font-size:21px}.hero p{opacity:.85;margin-top:6px;font-size:13px}
+.body{padding:26px 24px;flex:1;display:flex;flex-direction:column}
+.q{font-size:18px;font-weight:700;text-align:center;line-height:1.35}
+.stars{display:flex;justify-content:center;gap:8px;margin:22px 0}
+.star{width:46px;height:46px;border:0;background:none;cursor:pointer;font-size:38px;line-height:1;color:#d9dce5;transition:.15s}
+.star.on{color:var(--amber);transform:scale(1.08)}
+.hint{text-align:center;color:var(--mute);font-size:13px}
+.res{margin-top:6px;text-align:center}
+.res h3{font-size:18px;margin-bottom:8px}.res p{color:var(--mute);line-height:1.5;font-size:14px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-weight:700;cursor:pointer;width:100%}
+.gbtn i{font-style:normal;font-weight:800;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;color:transparent;font-size:18px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:100px;margin-top:16px;resize:none}
+.sbtn{margin-top:12px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-weight:700;cursor:pointer}
+.reset{margin-top:auto;padding-top:16px;border:0;background:none;color:var(--mute);font-size:12px;cursor:pointer;text-decoration:underline}
+.foot{font-size:11px;color:#9aa0b4;text-align:center;padding:12px}
+.right{display:flex;flex-direction:column;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px}
+.dist{display:flex;flex-direction:column;gap:7px}
+.dr{display:grid;grid-template-columns:26px 1fr 34px;gap:8px;align-items:center;font-size:12px;font-weight:700}
+.dr u{display:block;height:9px;border-radius:9px;background:var(--line);overflow:hidden}.dr u i{display:block;height:100%;background:var(--amber);border-radius:9px;transition:.3s}
+.fd{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow:auto}
+.fi{padding:11px 12px;border-radius:11px;background:#fef2f2;font-size:13px;line-height:1.45}
+.fi.g{background:#f0fdf4}.fi small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.fi .ok{border:0;background:#fff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;margin-top:6px;cursor:pointer}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.cols{display:flex;gap:8px}.cols button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.cols button.on{box-shadow:0 0 0 2px var(--ink)}
+.qr{display:flex;gap:14px;align-items:center}
+.qr svg{width:120px;height:120px;border-radius:10px;border:1px solid var(--line);padding:8px;background:#fff}
+.qr p{font-size:12px;color:var(--mute);line-height:1.5}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:8px 13px;font-weight:700;font-size:12px;cursor:pointer;margin-top:8px}
+.hide{display:none!important}
+@media(max-width:1000px){main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Бот відгуків</span><span class="badge">Приклад для KOHAMA SUSHI</span></div>
+<main>
+<div>
+<div class="lbl">Що бачить гість після сканування QR</div>
+<div class="phone"><div class="scr">
+<div class="hero" id="hero"><div class="av">☕</div><h2 id="hName">Кав'ярня «Пауза»</h2><p id="hSub">Дякуємо, що завітали!</p></div>
+<div class="body">
+<div id="s1"><div class="q" id="qText">Як вам сьогоднішній візит?</div><div class="stars" id="stars"></div><div class="hint">Натисніть на зірку</div></div>
+<div id="s2" class="res hide"><h3>Дякуємо! 💛</h3><p>Нам дуже приємно. Поділіться враженням у Google — це допоможе іншим гостям знайти нас.</p><button class="gbtn" id="gbtn"><i>G</i> Залишити відгук у Google</button></div>
+<div id="s3" class="res hide"><h3>Дякуємо за чесність</h3><p>Розкажіть, що пішло не так. Повідомлення отримає лише власник, і ми обов'язково виправимось.</p><textarea id="cm" placeholder="Що нам покращити?"></textarea><button class="sbtn" id="send">Надіслати власнику</button></div>
+<div id="s4" class="res hide"><h3>Отримали ✓</h3><p>Власник уже бачить ваше повідомлення. Дякуємо, що допомагаєте нам ставати кращими.</p></div>
+<button class="reset" id="reset">↺ Почати знову (новий гість)</button>
+</div>
+<div class="foot">Працює на YAVOREQ</div>
+</div></div>
+</div>
+<div class="right">
+<div class="kpis" id="kpis"></div>
+<div class="row2">
+<div class="card"><h3>Розподіл оцінок</h3><div class="dist" id="dist"></div></div>
+<div class="card"><h3>Приватні повідомлення власнику</h3><div class="fd" id="feed"></div></div>
+</div>
+<div class="row2">
+<div class="card"><h3>Налаштування сторінки</h3>
+<label class="f">Назва закладу</label><input type="text" id="iName">
+<label class="f">Підзаголовок</label><input type="text" id="iSub">
+<label class="f">Питання гостю</label><input type="text" id="iQ">
+<label class="f">У Google відправляти оцінки від</label><select id="iTh"><option value="5">лише 5 ★</option><option value="4">4 ★ і вище</option></select>
+<label class="f">Колір бренду</label><div class="cols" id="cols"></div>
+</div>
+<div class="card"><h3 id="qrh">QR для столиків і чеків</h3>
+<div class="qr"><svg id="qr" viewBox="0 0 25 25"></svg><p>QR веде на сторінку оцінки вашого закладу. Друкуємо на наліпках для столиків, чеках і пакуванні.<br><br><b>Приклад зображення</b> — справжній код генерується для кожного закладу.</p></div>
+<button class="btn" id="add">+ Імітувати 10 гостей</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const C={name:'KOHAMA SUSHI',sub:'Дякуємо за замовлення!',q:'Як вам наші роли?',th:5,col:'#1b1b1f',ico:'🍣'};window.__del=1;
+try{const u=new URLSearchParams(location.search);if(u.get('n'))C.name=u.get('n');if(u.get('s'))C.sub=u.get('s');if(u.get('q'))C.q=u.get('q');if(u.get('c'))C.col='#'+u.get('c').replace('#','');if(u.get('i'))C.ico=u.get('i');if(u.get('d')){window.__del=1}if(u.get('n'))document.querySelector('.badge').textContent='Приклад для '+C.name}catch(e){}
+const cnt={1:2,2:3,3:6,4:21,5:96};let google=81;
+const feed=window.__del?[{s:2,t:'Курʼєр запізнився на 40 хвилин, роли вже були теплі.',w:'вчора, 21:12'},{s:3,t:'Смачно, але забули покласти соєвий соус.',w:'пн, 19:40'}]:[{s:2,t:'Довго чекали на замовлення, хоча людей було небагато.',w:'вчора, 18:42'},{s:3,t:'Кава смачна, але в залі було холодно.',w:'пн, 10:15'}];
+let rate=0;
+function stars(){$('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button class="star ${i<=rate?'on':''}" data-s="${i}">★</button>`).join('')}
+function show(n){['s1','s2','s3','s4'].forEach((s,i)=>$('#'+s).classList.toggle('hide',i+1!==n))}
+function kp(){const tot=Object.values(cnt).reduce((a,b)=>a+b,0);const avg=Object.entries(cnt).reduce((a,[k,v])=>a+k*v,0)/tot;
+$('#kpis').innerHTML=[['Оцінок за місяць',tot],['Середня оцінка',avg.toFixed(2)+' ★'],['Відгуків у Google',google],['Перехоплено негативу',cnt[1]+cnt[2]+cnt[3]]].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b></div>`).join('');
+const mx=Math.max(...Object.values(cnt));$('#dist').innerHTML=[5,4,3,2,1].map(i=>`<div class="dr"><span>${i}★</span><u><i style="width:${cnt[i]/mx*100}%"></i></u><span>${cnt[i]}</span></div>`).join('')}
+function fd(){$('#feed').innerHTML=feed.length?feed.map((f,i)=>`<div class="fi ${f.done?'g':''}"><b>${'★'.repeat(f.s)}</b> ${f.t}<small>${f.w}</small>${f.done?'<small>✓ Опрацьовано</small>':`<button class="ok" data-d="${i}">Позначити опрацьованим</button>`}</div>`).join(''):'<div class="fi g">Скарг немає 🎉</div>'}
+function apply(){document.querySelector('.av').textContent=C.ico;$('#hName').textContent=C.name;$('#hSub').textContent=C.sub;$('#qText').textContent=C.q;document.documentElement.style.setProperty('--acc',C.col)}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){rate=+s.dataset.s;stars();cnt[rate]++;kp();setTimeout(()=>show(rate>=C.th?2:3),350)}
+const d=e.target.closest('[data-d]');if(d){feed[+d.dataset.d].done=1;fd()}
+const c=e.target.closest('[data-c]');if(c){C.col=c.dataset.c;apply();cols()}});
+$('#gbtn').onclick=()=>{google++;kp();$('#gbtn').innerHTML='✓ Відкрито сторінку відгуку в Google'};
+$('#send').onclick=()=>{const t=$('#cm').value.trim()||'Без коментаря';feed.unshift({s:rate,t,w:'щойно'});fd();show(4)};
+$('#reset').onclick=()=>{rate=0;stars();$('#cm').value='';$('#gbtn').innerHTML='<i>G</i> Залишити відгук у Google';show(1)};
+$('#add').onclick=()=>{for(let i=0;i<10;i++){const r=Math.random();const v=r<.72?5:r<.88?4:r<.94?3:r<.97?2:1;cnt[v]++;if(v>=C.th&&Math.random()<.8)google++;}kp()};
+function cols(){$('#cols').innerHTML=[...new Set([C.col,'#b45309','#3d6bff','#0f766e','#be123c','#0d0f17','#7c3aed'])].map(c=>`<button data-c="${c}" class="${c===C.col?'on':''}" style="background:${c}"></button>`).join('')}
+[['iName','name'],['iSub','sub'],['iQ','q']].forEach(([id,k])=>{$('#'+id).value=C[k];$('#'+id).oninput=e=>{C[k]=e.target.value;apply()}});
+$('#iTh').value=C.th;$('#iTh').onchange=e=>C.th=+e.target.value;
+let sd=11;const r=()=>(sd=(sd*9301+49297)%233280)/233280;let q='';
+for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7;const fin=f(0,0)||f(18,0)||f(0,18);let on;if(fin){const lx=x%18===0||x%18===6||x===6,ly=y%18===0||y%18===6||y===6;const ix=(x<7?x:x-18),iy=(y<7?y:y-18);on=ix===0||ix===6||iy===0||iy===6||(ix>=2&&ix<=4&&iy>=2&&iy<=4)}else on=r()<.48;if(on)q+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+$('#qr').innerHTML='<g fill="#0d0f17">'+q+'</g>';
+if(window.__del){$('#qrh').textContent='QR на пакуванні й чеку';document.querySelector('.qr p').innerHTML='QR друкуємо на наліпці для пакета чи коробки: клієнт сканує його після доставки й оцінює замовлення.<br><br><b>Приклад зображення</b> — справжній код генерується для кожного закладу.';document.querySelector('.lbl').textContent='Що бачить клієнт через годину після доставки (повідомлення бота у Viber/Telegram або QR на пакуванні)'}
+apply();cols();stars();kp();fd();
+</script>
+</body>
+</html>
